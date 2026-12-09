@@ -1,0 +1,705 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #444;
+  background: #fff;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   2. TOPBAR
+========================================= */
+
+.topbar-container {
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.indices-container {
+  width: 32%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-right: 1px solid #eee;
+}
+
+.nifty,
+.sensex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.index {
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+}
+
+.index-points {
+  font-size: 12px;
+  color: #d75b5b;
+}
+
+.percent {
+  font-size: 11px;
+  color: #999;
+}
+
+
+/* =========================================
+   3. NAVIGATION MENU
+========================================= */
+
+.menu-container {
+  width: 68%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.menu-container img {
+  width: 25px !important;
+  height: auto;
+  object-fit: contain;
+}
+
+.menus {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 18px;
+}
+
+.menus ul {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menus li {
+  padding: 0;
+  margin: 0;
+}
+
+.menu {
+  font-size: 12px;
+  color: #555;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.menu:hover,
+.menu.selected {
+  color: #e65b50;
+}
+
+.menus hr {
+  height: 28px;
+  border: none;
+  border-left: 1px solid #eee;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #f5e9f5;
+  color: #b18ab1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+.username {
+  font-size: 11px;
+  color: #555;
+}
+
+
+/* =========================================
+   4. DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-container {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  background: #fff;
+}
+
+.watchlist-container {
+  width: 32%;
+  min-width: 280px;
+  min-height: calc(100vh - 70px);
+  background: #fff;
+  border-right: 1px solid #eee;
+}
+
+.content {
+  width: 68%;
+  min-width: 0;
+  padding: 30px;
+  background: #fff;
+}
+
+
+/* =========================================
+   5. WATCHLIST SEARCH BAR
+========================================= */
+
+.search-container {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.search {
+  width: 85%;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  color: #555;
+  background: transparent;
+}
+
+.search::placeholder {
+  color: #999;
+}
+
+.counts {
+  font-size: 11px;
+  color: #999;
+}
+
+
+/* =========================================
+   6. WATCHLIST STOCK ITEMS
+========================================= */
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.watchlist-item {
+  height: 65px;
+  padding: 0 12px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background: #fff;
+  cursor: pointer;
+}
+
+.watchlist-item:hover {
+  background: #fafafa;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item > p {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.itemInfo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.itemInfo .percent,
+.itemInfo .price {
+  font-size: 11px;
+  color: #777;
+}
+
+
+/* =========================================
+   7. UPWARD AND DOWNWARD ARROWS
+========================================= */
+
+.up {
+  color: #26a69a !important;
+}
+
+.down {
+  color: #df5b5b !important;
+}
+
+.itemInfo svg {
+  font-size: 19px;
+}
+
+
+/* =========================================
+   8. WATCHLIST HOVER EFFECT
+========================================= */
+
+.watchlist-item:hover .itemInfo {
+  visibility: hidden;
+}
+
+.actions {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 5;
+  background: #fafafa;
+}
+
+.actions button {
+  height: 32px;
+  min-width: 34px;
+  padding: 0 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.actions button svg {
+  font-size: 18px;
+}
+
+.actions .buy {
+  color: #fff;
+  background: #4184f3;
+  border-color: #4184f3;
+}
+
+.actions .sell {
+  color: #fff;
+  background: #ff5722;
+  border-color: #ff5722;
+}
+
+.actions .action {
+  color: #555;
+}
+
+.actions button:hover {
+  opacity: 0.85;
+}
+
+
+/* =========================================
+   9. DOUGHNUT CHART
+========================================= */
+
+.watchlist-container canvas {
+  display: block;
+  width: 85% !important;
+  max-width: 280px;
+  height: auto !important;
+  margin: 25px auto;
+}
+
+
+/* =========================================
+   10. SUMMARY PAGE
+========================================= */
+
+.content > .username {
+  margin-bottom: 35px;
+}
+
+.content > .username h6 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.divider {
+  display: block;
+  width: 100%;
+  border: none;
+  border-top: 1px solid #e8e8e8;
+  margin: 15px 0;
+}
+
+.section {
+  padding: 10px 0 25px;
+  margin-bottom: 25px;
+  border-bottom: none;
+}
+
+.section > span p {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.section .data {
+  display: flex;
+  align-items: center;
+  min-height: 110px;
+}
+
+.section .first {
+  width: 25%;
+}
+
+.section .first h3 {
+  font-size: 29px;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+.section .first p {
+  font-size: 10px;
+  color: #999;
+}
+
+.section .data > hr {
+  width: 0;
+  height: 65px;
+  border: none;
+  border-left: 1px solid #eee;
+  margin: 0 60px;
+  flex-shrink: 0;
+}
+
+.section .second {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.section .second p {
+  font-size: 11px;
+  color: #999;
+}
+
+.section .second span {
+  color: #444;
+  margin-left: 8px;
+}
+
+.profit {
+  color: #26a69a !important;
+}
+
+.loss {
+  color: #df5b5b !important;
+}
+
+.section .first small {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+
+/* =========================================
+   11. HOLDINGS AND POSITIONS TABLES
+========================================= */
+
+.title {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.order-table {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+
+.order-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.order-table th {
+  font-size: 11px;
+  font-weight: 500;
+  color: #999;
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-table td {
+  font-size: 11px;
+  padding: 13px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-table th:first-child,
+.order-table td:first-child {
+  text-align: left;
+}
+
+
+/* =========================================
+   12. HOLDINGS SUMMARY
+========================================= */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+}
+
+.col h5 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.col p {
+  font-size: 12px;
+  color: #888;
+}
+
+
+/* =========================================
+   13. FUNDS PAGE
+========================================= */
+
+.funds {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.funds p {
+  margin-right: auto;
+}
+
+.btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 3px;
+  font-size: 11px;
+  display: inline-block;
+}
+
+.btn-blue {
+  background: #4184f3;
+  color: white;
+}
+
+.btn-green {
+  background: #26a69a;
+  color: white;
+}
+
+.table .data {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.commodity {
+  text-align: center;
+  padding: 30px;
+}
+
+
+/* =========================================
+   14. ORDERS PAGE
+========================================= */
+
+.orders {
+  width: 100%;
+  padding: 60px 20px;
+}
+
+.no-orders {
+  text-align: center;
+  color: #888;
+}
+
+.no-orders p {
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   15. BUY ACTION WINDOW
+========================================= */
+
+#buy-window {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  max-width: 95%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+
+/* =========================================
+   16. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .indices-container {
+    width: 35%;
+  }
+
+  .menu-container {
+    width: 65%;
+    padding: 0 10px;
+  }
+
+  .menus ul {
+    gap: 12px;
+  }
+
+  .watchlist-container {
+    width: 35%;
+    min-width: 240px;
+  }
+
+  .content {
+    width: 65%;
+    padding: 20px 15px;
+  }
+
+  .section .data > hr {
+    margin: 0 25px;
+  }
+}
+
+@media (max-width: 650px) {
+  .topbar-container {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .indices-container {
+    width: 100%;
+    height: 45px;
+  }
+
+  .menu-container {
+    width: 100%;
+    height: 55px;
+    overflow-x: auto;
+  }
+
+  .menus ul {
+    gap: 12px;
+  }
+
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .watchlist-container,
+  .content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .watchlist-container {
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  .content {
+    padding: 20px 12px;
+  }
+
+  .section .first {
+    width: 35%;
+  }
+
+  .section .data > hr {
+    margin: 0 15px;
+  }
+
+  .order-table {
+    overflow-x: auto;
+  }
+}
