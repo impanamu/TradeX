@@ -1,0 +1,45 @@
+
+.hero-img {
+    width: 80%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.hero-heading {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #000000 !important;
+    opacity: 1 !important;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #424242;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    width: 155px;
+    font-size: 1rem;
+    padding: 7px 10px;
+    border-radius: 4px;
+    display: block;
+    margin: 0 auto 50px;
+}
+
+@media (max-width: 576px) {
+    .hero-img {
+        width: 100%;
+    }
+
+    .hero-heading {
+        font-size: 1.6rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+}
